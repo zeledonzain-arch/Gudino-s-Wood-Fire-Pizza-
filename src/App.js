@@ -19,7 +19,7 @@ export default function App() {
       <header className="topbar">
         <a className="brand" href="#home" aria-label="Gudino's Wood Fired Pizza home"><span className="brand-mark" aria-hidden="true">G</span><span>GUDINO’S <small>WOOD FIRED PIZZA</small></span></a>
         <nav aria-label="Main navigation">
-          <a href="#story">Our story</a><a href="#menu">Menu</a><a href="#gallery">Gallery</a><a href="#events">Catering</a>
+          <a href="#story">Our story</a><a href="#menu">Menu</a><a href="#order">Order ahead</a><a href="#gallery">Gallery</a><a href="#events">Catering</a>
           <InstagramLink className="nav-cta">Message us <span aria-hidden="true">↗</span></InstagramLink>
         </nav>
       </header>
@@ -45,6 +45,14 @@ export default function App() {
         <section className="menu-section" id="menu">
           <div className="menu-heading"><p className="eyebrow">SIMPLE, FRESH, MADE TO SHARE</p><h2>The menu</h2><p>Start with cheese, then make it yours.</p></div>
           <div className="menu-card"><div className="menu-card-top"><span>GUDINO’S</span><span className="menu-flame" aria-hidden="true">✳</span></div><div className="menu-main"><div><h3>Cheese pizza</h3><p>Classic, melty, and fresh from the oven.</p></div><strong>$15</strong></div><div className="menu-rule" /><p className="topping-label">ADD YOUR FAVORITES <span>+ $2 each</span></p><ul className="topping-list">{toppings.map((topping) => <li key={topping}>{topping}</li>)}</ul><p className="menu-note">Additional charge may apply for credit card payments.</p></div>
+        </section>
+
+        <section id="order" style={{ padding: "88px 24px", background: "var(--cream)", textAlign: "center" }}>
+          <p className="section-kicker">PLAN AHEAD</p>
+          <h2 style={{ font: "600 clamp(38px, 5vw, 58px)/1.1 var(--serif)", margin: "12px 0" }}>Order in advance.</h2>
+          <p style={{ maxWidth: 480, margin: "0 auto 24px", color: "var(--muted)", fontSize: 14, lineHeight: 1.8 }}>Send your preferred date, time, pizza quantity, and toppings. We’ll reply on Instagram to discuss your request.</p>
+          <InstagramLink>Start an order inquiry <span aria-hidden="true">↗</span></InstagramLink>
+          <p style={{ margin: "16px 0 0", color: "var(--muted)", fontSize: 11 }}>Orders are requests until availability and details are confirmed.</p>
         </section>
 
         <section className="gallery section-wrap" id="gallery"><div className="gallery-heading"><div><p className="section-kicker">FRESH FROM THE OVEN</p><h2>A few good slices.</h2></div><InstagramLink className="inline-link">More on Instagram <span aria-hidden="true">↗</span></InstagramLink></div><div className="photo-grid">{photos.map((photo, index) => <figure className={`photo photo-${index + 1}`} key={photo.src}><img src={photo.src} alt={photo.alt} loading="lazy" /><figcaption>WOOD-FIRED · MADE TO SHARE</figcaption></figure>)}</div></section>
