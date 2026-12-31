@@ -1,519 +1,60 @@
 import React from "react";
+import "./style.css";
+
+const instagram = "https://www.instagram.com/gudinos_wood_fire_pizza/";
+const toppings = ["Pepperoni", "Jalapeño", "Ham", "Mushroom", "Bacon", "Pineapple", "Sausage", "Salami"];
+const photos = [
+  { src: "https://images.unsplash.com/photo-1513104890138-7c749659a591?q=85&w=1200&auto=format&fit=crop", alt: "Freshly baked wood-fired pizza topped with basil" },
+  { src: "https://images.unsplash.com/photo-1541745537411-b8046dc6d66c?q=85&w=1200&auto=format&fit=crop", alt: "A whole pizza ready to share" },
+  { src: "https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?q=85&w=1200&auto=format&fit=crop", alt: "Handcrafted pizza with fresh toppings" },
+];
+
+function InstagramLink({ children, className = "button" }) {
+  return <a className={className} href={instagram} target="_blank" rel="noreferrer">{children}</a>;
+}
 
 export default function App() {
   return (
-    <div
-      style={{
-        fontFamily: "Arial, sans-serif",
-        backgroundColor: "#f5f5f4",
-        color: "#1c1917",
-        scrollBehavior: "smooth",
-      }}
-    >
-      {/* NAVBAR */}
-      <nav
-        style={{
-          position: "sticky",
-          top: 0,
-          zIndex: 1000,
-          backgroundColor: "#111827",
-          color: "white",
-          padding: "18px 40px",
-          display: "flex",
-          justifyContent: "space-between",
-          alignItems: "center",
-          boxShadow: "0 2px 10px rgba(0,0,0,0.25)",
-        }}
-      >
-        <h2 style={{ margin: 0 }}>Gudino's Pizza</h2>
+    <div className="site-shell">
+      <header className="topbar">
+        <a className="brand" href="#home" aria-label="Gudino's Wood Fired Pizza home"><span className="brand-mark" aria-hidden="true">G</span><span>GUDINO’S <small>WOOD FIRED PIZZA</small></span></a>
+        <nav aria-label="Main navigation">
+          <a href="#story">Our story</a><a href="#menu">Menu</a><a href="#gallery">Gallery</a><a href="#events">Catering</a>
+          <InstagramLink className="nav-cta">Message us <span aria-hidden="true">↗</span></InstagramLink>
+        </nav>
+      </header>
 
-        <div
-          style={{
-            display: "flex",
-            gap: "20px",
-            flexWrap: "wrap",
-          }}
-        >
-          <a href="#about" style={navLink}>
-            About
-          </a>
-
-          <a href="#menu" style={navLink}>
-            Menu
-          </a>
-
-          <a href="#gallery" style={navLink}>
-            Gallery
-          </a>
-
-          <a href="#events" style={navLink}>
-            Events
-          </a>
-
-          <a href="#contact" style={navLink}>
-            Contact
-          </a>
-        </div>
-      </nav>
-
-      {/* HERO */}
-      <section
-        style={{
-          backgroundColor: "#111827",
-          color: "white",
-          padding: "120px 20px",
-          textAlign: "center",
-        }}
-      >
-        <h1
-          style={{
-            fontSize: "64px",
-            fontWeight: "bold",
-            marginBottom: "20px",
-          }}
-        >
-          Gudino's Wood Fired Pizza
-        </h1>
-
-        <p
-          style={{
-            maxWidth: "760px",
-            margin: "0 auto",
-            fontSize: "22px",
-            lineHeight: "1.7",
-            color: "#e7e5e4",
-          }}
-        >
-          Authentic handcrafted wood fired pizza serving San Jose through
-          catering, local events, church gatherings, and community pop-ups.
-        </p>
-
-        <div
-          style={{
-            marginTop: "40px",
-            display: "flex",
-            justifyContent: "center",
-            gap: "20px",
-            flexWrap: "wrap",
-          }}
-        >
-          <a
-            href="https://www.instagram.com/gudinos_wood_fire_pizza/"
-            target="_blank"
-            rel="noreferrer"
-            style={heroButton}
-          >
-            View Instagram
-          </a>
-
-          <a href="#contact" style={secondaryButton}>
-            Catering Info
-          </a>
-        </div>
-      </section>
-
-      {/* ABOUT */}
-      <section
-        id="about"
-        style={{
-          maxWidth: "1100px",
-          margin: "0 auto",
-          padding: "90px 20px",
-        }}
-      >
-        <h2 style={sectionTitle}>About Gudino's</h2>
-
-        <p style={bodyText}>
-          Gudino's Wood Fired Pizza is a San Jose based mobile pizza business
-          focused on handcrafted pizzas cooked in a traditional wood fired oven.
-          The business continues to grow through strong community engagement,
-          local events, and authentic customer interaction throughout the Bay Area.
-        </p>
-      </section>
-
-      {/* MENU */}
-      <section
-        id="menu"
-        style={{
-          backgroundColor: "white",
-          padding: "90px 20px",
-        }}
-      >
-        <h2 style={centerTitle}>Featured Menu</h2>
-
-        <div
-          style={{
-            maxWidth: "900px",
-            margin: "0 auto",
-            backgroundColor: "#1c1917",
-            color: "white",
-            borderRadius: "24px",
-            padding: "50px",
-            boxShadow: "0 10px 30px rgba(0,0,0,0.2)",
-          }}
-        >
-          <h3
-            style={{
-              textAlign: "center",
-              fontSize: "52px",
-              color: "#ef4444",
-              marginBottom: "20px",
-            }}
-          >
-            GUDINO'S
-          </h3>
-
-          <h4
-            style={{
-              textAlign: "center",
-              fontSize: "38px",
-              marginBottom: "20px",
-            }}
-          >
-            Cheese Pizza — $15
-          </h4>
-
-          <p
-            style={{
-              textAlign: "center",
-              color: "#fb923c",
-              fontSize: "24px",
-              marginBottom: "35px",
-            }}
-          >
-            Additional Toppings + $2
-          </p>
-
-          <div
-            style={{
-              display: "grid",
-              gridTemplateColumns: "repeat(auto-fit, minmax(180px, 1fr))",
-              gap: "18px",
-              fontSize: "22px",
-              textAlign: "center",
-            }}
-          >
-            <div>• Pepperoni</div>
-            <div>• Jalapeño</div>
-            <div>• Ham</div>
-            <div>• Mushroom</div>
-            <div>• Bacon</div>
-            <div>• Pineapple</div>
-            <div>• Sausage</div>
-            <div>• Salami</div>
+      <main>
+        <section className="hero" id="home">
+          <div className="hero-image" role="img" aria-label="Wood-fired pizza with fresh toppings" />
+          <div className="hero-shade" />
+          <div className="hero-copy">
+            <p className="eyebrow">SAN JOSE · BAY AREA</p>
+            <h1>Good pizza.<br /><em>Real fire.</em><br />Good people.</h1>
+            <p className="hero-intro">Handcrafted, wood-fired pizza made for neighborhood gatherings, celebrations, and the moments worth sharing.</p>
+            <div className="hero-actions"><InstagramLink>Ask about catering <span aria-hidden="true">↗</span></InstagramLink><a className="text-link" href="#menu">Explore the menu <span aria-hidden="true">↓</span></a></div>
           </div>
+          <div className="hero-stamp" aria-label="Made with fire and care"><span>MADE WITH</span><strong>♥</strong><span>FIRE & CARE</span></div>
+        </section>
 
-          <p
-            style={{
-              textAlign: "center",
-              marginTop: "35px",
-              color: "#fca5a5",
-              fontSize: "16px",
-            }}
-          >
-            Additional charge may apply for credit card payments.
-          </p>
-        </div>
-      </section>
+        <section className="intro section-wrap" id="story">
+          <div className="section-kicker">A LITTLE ABOUT US <span>✳</span></div>
+          <div className="intro-copy"><h2>From our oven<br />to your gathering.</h2><div><p>Gudino’s is a San Jose mobile pizza business bringing handcrafted pies and the warmth of a traditional wood-fired oven to local events and celebrations.</p><p>Planning a get-together? Send us a message on Instagram and tell us a little about your event.</p><InstagramLink className="inline-link">Let’s talk about your event <span aria-hidden="true">↗</span></InstagramLink></div></div>
+        </section>
 
-      {/* GALLERY */}
-      <section
-        id="gallery"
-        style={{
-          padding: "90px 20px",
-          backgroundColor: "#f5f5f4",
-        }}
-      >
-        <h2 style={centerTitle}>Pizza Gallery</h2>
+        <section className="menu-section" id="menu">
+          <div className="menu-heading"><p className="eyebrow">SIMPLE, FRESH, MADE TO SHARE</p><h2>The menu</h2><p>Start with cheese, then make it yours.</p></div>
+          <div className="menu-card"><div className="menu-card-top"><span>GUDINO’S</span><span className="menu-flame" aria-hidden="true">✳</span></div><div className="menu-main"><div><h3>Cheese pizza</h3><p>Classic, melty, and fresh from the oven.</p></div><strong>$15</strong></div><div className="menu-rule" /><p className="topping-label">ADD YOUR FAVORITES <span>+ $2 each</span></p><ul className="topping-list">{toppings.map((topping) => <li key={topping}>{topping}</li>)}</ul><p className="menu-note">Additional charge may apply for credit card payments.</p></div>
+        </section>
 
-        <div
-          style={{
-            display: "grid",
-            gridTemplateColumns: "repeat(auto-fit, minmax(250px, 1fr))",
-            gap: "20px",
-            maxWidth: "1100px",
-            margin: "0 auto",
-          }}
-        >
-          {[
-            "https://images.unsplash.com/photo-1513104890138-7c749659a591?q=80&w=1974&auto=format&fit=crop",
-            "https://images.unsplash.com/photo-1541745537411-b8046dc6d66c?q=80&w=1974&auto=format&fit=crop",
-            "https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?q=80&w=1981&auto=format&fit=crop",
-          ].map((image) => (
-            <img
-              key={image}
-              src={image}
-              alt="Pizza"
-              style={{
-                width: "100%",
-                height: "280px",
-                objectFit: "cover",
-                borderRadius: "22px",
-                transition: "0.3s",
-              }}
-            />
-          ))}
-        </div>
-      </section>
+        <section className="gallery section-wrap" id="gallery"><div className="gallery-heading"><div><p className="section-kicker">FRESH FROM THE OVEN</p><h2>A few good slices.</h2></div><InstagramLink className="inline-link">More on Instagram <span aria-hidden="true">↗</span></InstagramLink></div><div className="photo-grid">{photos.map((photo, index) => <figure className={`photo photo-${index + 1}`} key={photo.src}><img src={photo.src} alt={photo.alt} loading="lazy" /><figcaption>WOOD-FIRED · MADE TO SHARE</figcaption></figure>)}</div></section>
 
-      {/* TESTIMONIALS */}
-      <section
-        style={{
-          backgroundColor: "white",
-          padding: "90px 20px",
-        }}
-      >
-        <h2 style={centerTitle}>Customer Favorites</h2>
+        <section className="catering" id="events"><div className="catering-art" role="img" aria-label="Pizza baked in a wood-fired oven" /><div className="catering-copy"><p className="eyebrow">BRING THE OVEN TO YOUR EVENT</p><h2>Your people.<br /><em>Our pizza.</em></h2><p>From community get-togethers to private celebrations, Gudino’s brings a little fire and a lot of flavor to the Bay Area.</p><InstagramLink>Ask about catering <span aria-hidden="true">↗</span></InstagramLink><p className="small-note">Share your date, guest count, and location in your message.</p></div></section>
 
-        <div
-          style={{
-            maxWidth: "1100px",
-            margin: "0 auto",
-            display: "grid",
-            gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))",
-            gap: "25px",
-          }}
-        >
-          {[
-            "Amazing pizza and great service at local events.",
-            "The wood fired flavor is honestly one of the best in San Jose.",
-            "Super friendly owner and perfect catering experience.",
-          ].map((review) => (
-            <div
-              key={review}
-              style={{
-                backgroundColor: "#f5f5f4",
-                padding: "35px",
-                borderRadius: "22px",
-                boxShadow: "0 6px 15px rgba(0,0,0,0.08)",
-              }}
-            >
-              <p style={reviewText}>“{review}”</p>
-            </div>
-          ))}
-        </div>
-      </section>
+        <section className="final-cta"><p className="section-kicker">LET’S MAKE IT A GOOD ONE</p><h2>Have an event<br />in mind?</h2><p>Send us a message on Instagram to ask about catering and availability.</p><InstagramLink>Message Gudino’s <span aria-hidden="true">↗</span></InstagramLink></section>
+      </main>
 
-      {/* EVENTS */}
-      <section
-        id="events"
-        style={{
-          padding: "90px 20px",
-          backgroundColor: "#111827",
-          color: "white",
-        }}
-      >
-        <h2 style={centerTitleWhite}>Upcoming Events</h2>
-
-        <div
-          style={{
-            maxWidth: "900px",
-            margin: "0 auto",
-            display: "grid",
-            gap: "20px",
-          }}
-        >
-          <div style={eventCard}>
-            <h3>Community Pop-Up Event</h3>
-            <p>Coming Soon</p>
-          </div>
-
-          <div style={eventCard}>
-            <h3>Church Gathering Catering</h3>
-            <p>Coming Soon</p>
-          </div>
-
-          <div style={eventCard}>
-            <h3>Private Event Bookings</h3>
-            <p>Available Upon Request</p>
-          </div>
-        </div>
-      </section>
-
-      {/* INSTAGRAM FEED PLACEHOLDER */}
-      <section
-        style={{
-          padding: "90px 20px",
-          backgroundColor: "white",
-          textAlign: "center",
-        }}
-      >
-        <h2 style={centerTitle}>Instagram Feed</h2>
-
-        <div
-          style={{
-            maxWidth: "900px",
-            margin: "40px auto 0",
-            backgroundColor: "#f5f5f4",
-            borderRadius: "22px",
-            padding: "60px 20px",
-          }}
-        >
-          <p style={bodyText}>
-            Instagram feed integration coming soon.
-          </p>
-
-          <a
-            href="https://www.instagram.com/gudinos_wood_fire_pizza/"
-            target="_blank"
-            rel="noreferrer"
-            style={heroButton}
-          >
-            Visit Instagram
-          </a>
-        </div>
-      </section>
-
-      {/* MAP PLACEHOLDER */}
-      <section
-        style={{
-          padding: "90px 20px",
-          backgroundColor: "#f5f5f4",
-          textAlign: "center",
-        }}
-      >
-        <h2 style={centerTitle}>Location</h2>
-
-        <div
-          style={{
-            maxWidth: "900px",
-            margin: "40px auto 0",
-            backgroundColor: "#d6d3d1",
-            borderRadius: "22px",
-            padding: "80px 20px",
-          }}
-        >
-          <p style={bodyText}>
-            Google Maps integration coming soon.
-          </p>
-        </div>
-      </section>
-
-      {/* CONTACT */}
-      <section
-        id="contact"
-        style={{
-          backgroundColor: "#111827",
-          color: "white",
-          padding: "90px 20px",
-          textAlign: "center",
-        }}
-      >
-        <h2 style={centerTitleWhite}>Contact & Catering</h2>
-
-        <p style={contactText}>San Jose, California</p>
-
-        <p style={contactText}>
-          Instagram: @gudinos_wood_fire_pizza
-        </p>
-
-        <p style={comingSoonText}>
-          Phone Number Coming Soon
-        </p>
-
-        <p style={comingSoonText}>
-          Business Email Coming Soon
-        </p>
-
-        <div
-          style={{
-            marginTop: "30px",
-            display: "flex",
-            justifyContent: "center",
-            gap: "20px",
-            flexWrap: "wrap",
-          }}
-        >
-          <a
-            href="https://www.instagram.com/gudinos_wood_fire_pizza/"
-            target="_blank"
-            rel="noreferrer"
-            style={heroButton}
-          >
-            Message on Instagram
-          </a>
-
-          <button style={secondaryButton}>
-            Catering Form Coming Soon
-          </button>
-        </div>
-      </section>
+      <footer className="footer"><a className="footer-brand" href="#home">GUDINO’S <span>WOOD FIRED PIZZA</span></a><p>Handcrafted with fire in San Jose, California.</p><InstagramLink className="footer-link">Instagram ↗</InstagramLink><small>© {new Date().getFullYear()} Gudino’s Wood Fired Pizza</small></footer>
     </div>
   );
 }
-
-/* STYLES */
-
-const navLink = {
-  color: "white",
-  textDecoration: "none",
-  fontWeight: "bold",
-};
-
-const heroButton = {
-  backgroundColor: "#f97316",
-  color: "white",
-  padding: "15px 28px",
-  borderRadius: "14px",
-  textDecoration: "none",
-  fontWeight: "bold",
-  fontSize: "18px",
-  border: "none",
-};
-
-const secondaryButton = {
-  backgroundColor: "transparent",
-  color: "white",
-  border: "2px solid white",
-  padding: "15px 28px",
-  borderRadius: "14px",
-  fontWeight: "bold",
-  fontSize: "18px",
-};
-
-const sectionTitle = {
-  fontSize: "42px",
-  marginBottom: "30px",
-};
-
-const centerTitle = {
-  textAlign: "center",
-  fontSize: "42px",
-  marginBottom: "50px",
-};
-
-const centerTitleWhite = {
-  textAlign: "center",
-  fontSize: "42px",
-  marginBottom: "50px",
-  color: "white",
-};
-
-const bodyText = {
-  fontSize: "20px",
-  lineHeight: "1.9",
-  color: "#44403c",
-};
-
-const reviewText = {
-  fontSize: "18px",
-  lineHeight: "1.7",
-  color: "#44403c",
-};
-
-const contactText = {
-  fontSize: "20px",
-  marginBottom: "15px",
-};
-
-const comingSoonText = {
-  fontSize: "20px",
-  marginBottom: "15px",
-  color: "#d6d3d1",
-};
-
-const eventCard = {
-  backgroundColor: "#1f2937",
-  padding: "35px",
-  borderRadius: "20px",
-};
