@@ -3,7 +3,7 @@ import "./style.css";
 
 const instagram = "https://www.instagram.com/gudinos_wood_fire_pizza/";
 const instagramDm = "https://ig.me/m/gudinos_wood_fire_pizza";
-const logoUrl = "https://files.catbox.moe/lgqw95.jpg";
+const logoUrl = "/images/gudinos-logo.jpg";
 const toppings = ["Pepperoni", "Salami", "Bacon", "Sausage", "Chicken", "Ham", "Mushrooms", "Bell pepper", "Spinach", "Black olives", "Pineapple", "Jalapeño", "Ricotta cheese"];
 const sauces = ["Red sauce", "White sauce", "Pesto sauce", "BBQ sauce"];
 const menuGroups = [
@@ -24,9 +24,9 @@ const menuGroups = [
   ] },
 ];
 const photos = [
-  { src: "https://images.unsplash.com/photo-1513104890138-7c749659a591?q=85&w=1200&auto=format&fit=crop", alt: "Freshly baked wood-fired pizza topped with basil" },
-  { src: "https://images.unsplash.com/photo-1541745537411-b8046dc6d66c?q=85&w=1200&auto=format&fit=crop", alt: "A whole pizza ready to share" },
-  { src: "https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?q=85&w=1200&auto=format&fit=crop", alt: "Handcrafted pizza with fresh toppings" },
+  { src: "/images/gudinos-oven-flames.jpg", alt: "Gudino’s wood-fired oven glowing with flames", caption: "REAL WOOD FIRE" },
+  { src: "/images/gudinos-oven-pizzas.jpg", alt: "Gudino’s pizzas baking in the wood-fired oven", caption: "FRESH FROM THE OVEN" },
+  { src: "/images/gudinos-pizza-box.jpg", alt: "A Gudino’s pizza ready to share", caption: "MADE TO SHARE" },
 ];
 const priceFor = (pizza) => 15 + pizza.toppings.length * 2;
 
@@ -108,8 +108,8 @@ export default function App() {
         </div><p style={{ textAlign: "center", color: "#f2c289", font: "600 20px var(--serif)", margin: "38px auto 0" }}>WE CATER TOO! · <a href="tel:+14089104535" style={{ color: "white", textDecoration: "none" }}>(408) 910-4535</a></p>
       </section>
       <Checkout />
-      <section className="gallery section-wrap" id="gallery"><div className="gallery-heading"><div><p className="section-kicker">FRESH FROM THE OVEN</p><h2>A few good slices.</h2></div><InstagramLink className="inline-link">More on Instagram <span aria-hidden="true">↗</span></InstagramLink></div><div className="photo-grid">{photos.map((photo, index) => <figure className={`photo photo-${index + 1}`} key={photo.src}><img src={photo.src} alt={photo.alt} loading="lazy" /><figcaption>WOOD-FIRED · MADE TO SHARE</figcaption></figure>)}</div></section>
-      <section className="catering" id="events"><div className="catering-art" role="img" aria-label="Pizza baked in a wood-fired oven" /><div className="catering-copy"><p className="eyebrow">BRING THE OVEN TO YOUR EVENT</p><h2>Your people.<br /><em>Our pizza.</em></h2><p>From community get-togethers to private celebrations, Gudino’s brings a little fire and a lot of flavor to the Bay Area.</p><InstagramLink>Ask about catering <span aria-hidden="true">↗</span></InstagramLink><p className="small-note">Call (408) 910-4535 or share your date, guest count, and location in your message.</p></div></section>
+      <section className="gallery section-wrap" id="gallery"><div className="gallery-heading"><div><p className="section-kicker">FRESH FROM THE OVEN</p><h2>A few good slices.</h2></div><InstagramLink className="inline-link">More on Instagram <span aria-hidden="true">↗</span></InstagramLink></div><div className="photo-grid">{photos.map((photo, index) => <figure className={`photo photo-${index + 1}`} key={photo.src}><img src={photo.src} alt={photo.alt} loading="lazy" /><figcaption>{photo.caption}</figcaption></figure>)}</div></section>
+      <section className="catering"><div className="catering-art" role="img" aria-label="Pizza baked in a wood-fired oven" /><div className="catering-copy"><p className="eyebrow">BRING THE OVEN TO YOUR EVENT</p><h2>Your people.<br /><em>Our pizza.</em></h2><p>From community get-togethers to private celebrations, Gudino’s brings a little fire and a lot of flavor to the Bay Area.</p><InstagramLink>Ask about catering <span aria-hidden="true">↗</span></InstagramLink><p className="small-note">Call (408) 910-4535 or share your date, guest count, and location in your message.</p></div></section>
       <section className="final-cta"><p className="section-kicker">LET’S MAKE IT A GOOD ONE</p><h2>Have an event<br />in mind?</h2><p>Send us a message on Instagram to ask about catering and availability.</p><InstagramLink>Message Gudino’s</InstagramLink></section>
     </main><footer className="footer"><a className="footer-brand" href="#home">GUDINO’S <span>WOOD FIRED PIZZA</span></a><p>Handcrafted with fire in San Jose, California.</p><a className="footer-link" href="tel:+14089104535">(408) 910-4535</a><InstagramLink className="footer-link">Instagram ↗</InstagramLink><small>© {new Date().getFullYear()} Gudino’s Wood Fired Pizza</small></footer>
   </div>;
